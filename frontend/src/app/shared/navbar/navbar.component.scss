@@ -1,0 +1,5 @@
+/* Navbar component styles are managed globally in styles.scss */
+a.active-nav {
+  background: var(--sidenav-active-bg) !important;
+  color: #6366f1 !important;
+}

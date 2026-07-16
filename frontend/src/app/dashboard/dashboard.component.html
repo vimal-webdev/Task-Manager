@@ -1,0 +1,139 @@
+<div class="dashboard-wrapper">
+  
+  <div class="dashboard-header-row">
+    <div class="title-section">
+      <h1 class="page-title">Workspace Dashboard</h1>
+      <p class="page-subtitle">Track productivity metrics and AI recommendations</p>
+    </div>
+    <button mat-raised-button color="primary" routerLink="/tasks/create" class="action-btn">
+      <mat-icon>add</mat-icon> New Task
+    </button>
+  </div>
+
+  <div *ngIf="isLoading()" class="loading-overlay">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading analytics data...</p>
+  </div>
+
+  <div *ngIf="!isLoading()" class="dashboard-content">
+    
+    <!-- Stats Cards Grid -->
+    <div class="stats-grid">
+      
+      <mat-card class="stat-card total-tasks">
+        <mat-card-content>
+          <div class="card-content-wrapper">
+            <div class="stat-text">
+              <span class="stat-label">Total Tasks</span>
+              <span class="stat-value">{{ totalTasks() }}</span>
+            </div>
+            <div class="stat-icon-wrapper">
+              <mat-icon>assignment</mat-icon>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card completed-tasks">
+        <mat-card-content>
+          <div class="card-content-wrapper">
+            <div class="stat-text">
+              <span class="stat-label">Completed</span>
+              <span class="stat-value text-success">{{ completedTasks() }}</span>
+            </div>
+            <div class="stat-icon-wrapper bg-success">
+              <mat-icon>check_circle</mat-icon>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card pending-tasks">
+        <mat-card-content>
+          <div class="card-content-wrapper">
+            <div class="stat-text">
+              <span class="stat-label">In Progress</span>
+              <span class="stat-value text-warn">{{ inProgressTasks() }}</span>
+            </div>
+            <div class="stat-icon-wrapper bg-warn">
+              <mat-icon>pending</mat-icon>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card overdue-tasks">
+        <mat-card-content>
+          <div class="card-content-wrapper">
+            <div class="stat-text">
+              <span class="stat-label">Overdue</span>
+              <span class="stat-value text-danger">{{ overdueTasks() }}</span>
+            </div>
+            <div class="stat-icon-wrapper bg-danger">
+              <mat-icon>error_outline</mat-icon>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+    </div>
+
+    <!-- Progress Rate Card -->
+    <mat-card class="progress-card">
+      <mat-card-content>
+        <div class="progress-details">
+          <h3>Workspace Completion Rate</h3>
+          <span class="percentage-label">{{ completionRate() }}%</span>
+        </div>
+        <mat-progress-bar mode="determinate" [value]="completionRate()" class="custom-progress"></mat-progress-bar>
+        <p class="progress-subtext" *ngIf="totalTasks() > 0">
+          You have completed {{ completedTasks() }} out of {{ totalTasks() }} assigned tasks. Keep going!
+        </p>
+        <p class="progress-subtext" *ngIf="totalTasks() === 0">
+          Create some tasks to start measuring your progress.
+        </p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Charts Section -->
+    <div class="charts-grid" *ngIf="totalTasks() > 0; else noDataMessage">
+      
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>Status Distribution</mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="chart-container">
+          <canvas baseChart
+                  [data]="statusChartData"
+                  [options]="statusChartOptions"
+                  [type]="statusChartType">
+          </canvas>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>Tasks by Priority</mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="chart-container">
+          <canvas baseChart
+                  [data]="priorityChartData"
+                  [options]="priorityChartOptions"
+                  [type]="priorityChartType">
+          </canvas>
+        </mat-card-content>
+      </mat-card>
+
+    </div>
+
+    <ng-template #noDataMessage>
+      <div class="empty-state-container">
+        <mat-icon class="empty-state-icon">bar_chart</mat-icon>
+        <h3>No analytics data available</h3>
+        <p>Analytics and distribution charts will appear once you add tasks to your workspace.</p>
+        <button mat-flat-button color="primary" routerLink="/tasks/create">Create Your First Task</button>
+      </div>
+    </ng-template>
+
+  </div>
+</div>

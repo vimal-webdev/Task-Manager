@@ -1,0 +1,145 @@
+<div class="ai-center-wrapper">
+  
+  <div class="ai-center-header">
+    <div class="title-section">
+      <h1 class="page-title">AI Optimization Center</h1>
+      <p class="page-subtitle">Analyze project ideas, draft blueprints, and inject subtasks dynamically</p>
+    </div>
+  </div>
+
+  <div class="ai-grid-layout">
+    
+    <!-- Left Column: Custom Blueprint Builder -->
+    <div class="blueprint-builder-section">
+      
+      <mat-card class="builder-card">
+        <mat-card-header>
+          <mat-card-title class="builder-header-title">
+            <mat-icon class="ai-spark-icon">auto_awesome</mat-icon>
+            <span>Draft AI Task Blueprint</span>
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="section-desc-text">
+            Input a raw project idea, complex objective, or personal goal below. Aegis AI will analyze it, set a suggested priority, write execution tips, and outline a checklist.
+          </p>
+
+          <form [formGroup]="aiForm" (ngSubmit)="analyzeCustomTask()" class="ai-builder-form">
+            
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Task/Goal Title</mat-label>
+              <input matInput formControlName="title" placeholder="e.g., Prepare for technical presentation with leadership team" required>
+              <mat-error *ngIf="aiForm.get('title')?.hasError('required')">Title is required</mat-error>
+              <mat-error *ngIf="aiForm.get('title')?.hasError('maxlength')">Title is too long</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Context / Description (Optional)</mat-label>
+              <textarea matInput formControlName="description" rows="3" placeholder="Provide extra context, links, or constraints to guide the AI suggestions..."></textarea>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" type="submit" class="analyze-btn" [disabled]="aiForm.invalid || isAnalyzing()">
+              <mat-icon *ngIf="!isAnalyzing()">psychology</mat-icon>
+              <mat-spinner diameter="20" *ngIf="isAnalyzing()"></mat-spinner>
+              <span>{{ isAnalyzing() ? 'Generating Blueprint...' : 'Analyze & Propose Plan' }}</span>
+            </button>
+
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- AI Blueprint Output Display -->
+      <mat-card class="blueprint-output-card" *ngIf="analysisResult()">
+        <mat-card-header class="blueprint-header">
+          <mat-card-title>AI Generated Blueprint</mat-card-title>
+          <span class="priority-badge" [ngClass]="analysisResult()?.priority?.toLowerCase() || ''">
+            Suggested Priority: {{ analysisResult()?.priority }}
+          </span>
+        </mat-card-header>
+        <mat-card-content>
+          
+          <div class="blueprint-feedback">
+            <mat-icon>lightbulb</mat-icon>
+            <p>"{{ analysisResult()?.suggestion }}"</p>
+          </div>
+
+          <mat-divider></mat-divider>
+
+          <div class="blueprint-checklist">
+            <h4>Recommended Execution Checklist:</h4>
+            <ul class="blueprint-bullets">
+              <li *ngFor="let sub of analysisResult()?.subtasks">
+                <mat-icon>check_circle_outline</mat-icon>
+                <span>{{ sub }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="blueprint-actions">
+            <button mat-flat-button color="accent" class="save-task-btn" (click)="saveAsActiveTask()" [disabled]="isSavingTask()">
+              <mat-icon *ngIf="!isSavingTask()">playlist_add</mat-icon>
+              <mat-spinner diameter="18" *ngIf="isSavingTask()"></mat-spinner>
+              <span>Add to Workspace Tasks</span>
+            </button>
+          </div>
+
+        </mat-card-content>
+      </mat-card>
+
+    </div>
+
+    <!-- Right Column: Optimize Existing Workspace Tasks -->
+    <div class="optimize-existing-section">
+      
+      <mat-card class="existing-tasks-card">
+        <mat-card-header>
+          <mat-card-title>Optimize Existing Tasks</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="section-desc-text">
+            These active tasks in your workspace currently lack AI optimization checklists. Click **Optimize** to automatically review them.
+          </p>
+
+          <div *ngIf="isLoadingTasks()" class="tasks-loading-inline">
+            <mat-spinner diameter="30"></mat-spinner>
+            <p>Scanning workspace tasks...</p>
+          </div>
+
+          <div *ngIf="!isLoadingTasks()" class="tasks-to-optimize-list">
+            
+            <div class="tasks-list-container" *ngIf="tasksWithoutAI().length > 0; else allOptimizedState">
+              
+              <div *ngFor="let task of tasksWithoutAI()" class="optimize-task-row">
+                <div class="task-info">
+                  <span class="task-row-title">{{ task.title }}</span>
+                  <div class="task-meta-pills">
+                    <span class="pill-category">{{ task.category }}</span>
+                    <span class="pill-priority" [ngClass]="task.priority.toLowerCase()">{{ task.priority }}</span>
+                  </div>
+                </div>
+                
+                <button mat-stroked-button class="optimize-inline-btn" (click)="optimizeExistingTask(task)">
+                  <mat-icon class="ai-spark-icon">auto_awesome</mat-icon>
+                  <span>Optimize</span>
+                </button>
+              </div>
+
+            </div>
+
+            <ng-template #allOptimizedState>
+              <div class="all-optimized-placeholder">
+                <mat-icon class="success-icon">check_circle</mat-icon>
+                <h4>All Tasks Optimized!</h4>
+                <p>All active workspace tasks have generated AI suggestions and checklists. Nice work!</p>
+              </div>
+            </ng-template>
+
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+    </div>
+
+  </div>
+
+</div>

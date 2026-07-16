@@ -1,0 +1,49 @@
+<mat-toolbar class="app-header">
+  
+  <div class="logo-area" routerLink="/dashboard" style="cursor: pointer;">
+    <mat-icon class="ai-spark-icon">auto_awesome</mat-icon>
+    <span class="logo-text">Aegis Task AI</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <!-- Navigation items (Only shown if logged in) -->
+  <div class="nav-links" *ngIf="authService.isLoggedIn()" style="display: flex; gap: 8px; margin-right: 16px;">
+    <a mat-button routerLink="/dashboard" routerLinkActive="active-nav">Dashboard</a>
+    <a mat-button routerLink="/tasks" routerLinkActive="active-nav">Tasks</a>
+    <a mat-button routerLink="/ai-center" routerLinkActive="active-nav">AI Center</a>
+  </div>
+
+  <!-- Actions -->
+  <div class="header-actions" style="display: flex; align-items: center; gap: 8px;">
+    
+    <button mat-icon-button (click)="toggleTheme()" [matTooltip]="isDarkTheme() ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+      <mat-icon>{{ isDarkTheme() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
+
+    <!-- User Profile Dropdown -->
+    <div class="user-profile-widget" *ngIf="authService.isLoggedIn() && authService.currentUser() as user" [matMenuTriggerFor]="profileMenu" style="cursor: pointer;">
+      <div class="avatar-circle">
+        {{ user.name.charAt(0).toUpperCase() }}
+      </div>
+      <div class="user-details">
+        <span class="user-name">{{ user.name }}</span>
+      </div>
+      <mat-icon style="font-size: 18px; width: 18px; height: 18px; color: var(--text-muted);">arrow_drop_down</mat-icon>
+    </div>
+
+    <mat-menu #profileMenu="matMenu" xPosition="before">
+      <div style="padding: 12px 16px; min-width: 180px;">
+        <p style="font-size: 13px; font-weight: 600; margin-bottom: 2px; color: var(--text-color);">{{ authService.currentUser()?.name }}</p>
+        <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 0;">{{ authService.currentUser()?.email }}</p>
+      </div>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="onLogout()">
+        <mat-icon>exit_to_app</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+
+  </div>
+
+</mat-toolbar>

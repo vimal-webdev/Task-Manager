@@ -1,0 +1,60 @@
+<!-- If Logged In: Show premium layout with navbar and sidebar -->
+<div *ngIf="isLoggedIn(); else authLayout" class="app-container">
+  
+  <!-- Use Shared Navbar Component -->
+  <app-navbar></app-navbar>
+
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav mode="side" opened class="app-sidenav">
+      <mat-nav-list class="sidenav-list">
+        
+        <a mat-list-item routerLink="/dashboard" routerLinkActive="active-nav">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>Dashboard</span>
+        </a>
+        
+        <a mat-list-item routerLink="/tasks" routerLinkActive="active-nav" [routerLinkActiveOptions]="{exact: true}">
+          <mat-icon matListItemIcon>checklist</mat-icon>
+          <span matListItemTitle>Tasks</span>
+        </a>
+        
+        <a mat-list-item routerLink="/tasks/create" routerLinkActive="active-nav">
+          <mat-icon matListItemIcon>add_circle_outline</mat-icon>
+          <span matListItemTitle>Create Task</span>
+        </a>
+        
+        <a mat-list-item routerLink="/ai-center" routerLinkActive="active-nav">
+          <mat-icon matListItemIcon>auto_awesome</mat-icon>
+          <span matListItemTitle>AI Suggestions</span>
+        </a>
+        
+      </mat-nav-list>
+
+      <div class="sidenav-footer">
+        <div class="footer-card">
+          <mat-icon>verified</mat-icon>
+          <div>
+            <p class="footer-title">Aegis Core</p>
+            <p class="footer-desc">AI Engine: Gemini 1.5</p>
+          </div>
+        </div>
+      </div>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="main-content" style="display: flex; flex-direction: column; min-height: 100%;">
+      <main class="router-viewport" style="flex: 1;">
+        <router-outlet></router-outlet>
+      </main>
+      
+      <!-- Use Shared Footer Component -->
+      <app-footer></app-footer>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
+
+<!-- If Logged Out: Show full screen auth layout -->
+<ng-template #authLayout>
+  <div class="auth-wrapper">
+    <router-outlet></router-outlet>
+  </div>
+</ng-template>
