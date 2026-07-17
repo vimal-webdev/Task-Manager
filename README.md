@@ -1,8 +1,8 @@
-# AI Smart Task Manager (Aegis Task AI)
+# Sugu Do - AI-Powered Task Manager
 
-An AI-powered, modern task management application built with Angular 20, Node.js (Express), MongoDB, and the Google Gemini API to optimize personal and team workflows.
+An AI-powered, high-speed task management application built with Angular 20, Node.js (Express), MongoDB, and the Google Gemini API to optimize personal and team workflows.
 
-This project was built to satisfy technical requirements for a Full Stack Developer position, prioritizing clean architecture, responsive UX design, secure JWT auth, and intelligent task scheduling.
+This project is rebranded as **Sugu Do**, themed around instant execution and high-speed productivity (symbolized by lightning bolt branding). It features clean architecture, a dark/light theme system, secure JWT auth, and an intelligent task-planning breakdown assistant.
 
 ---
 
@@ -19,16 +19,22 @@ This project was built to satisfy technical requirements for a Full Stack Develo
   - Filter parameters by category, priority, and status.
   - Multi-criteria sorting (Created Date, Deadline, Title) with ascending/descending order.
   - Quick completion check/uncheck toggles directly from the list.
-- **Aegis AI Integrations**:
-  - **Auto Priority Level**: Scans task titles and details to suggest the optimal priority rating.
-  - **Productivity Planning Tips**: Returns tips for executing the task successfully.
+- **Sugu Do AI Integrations**:
+  - **Auto Priority Level**: Scans task titles and details to suggest the optimal priority rating (High, Medium, Low).
+  - **Productivity Planning Tips**: Returns actionable tips for executing the task successfully.
   - **Action Checklist Breakdown**: Generates subtasks which are saved with the task and can be checked off by the user.
   - **API Fallback Sandbox**: Seamlessly falls back to local rule-based smart mock suggestions if the Gemini API Key is not set, ensuring sandbox evaluations never crash.
+- **AI Optimization Center**:
+  - A clean, centered, single-column dashboard dedicated to drafting ad-hoc task blueprints from custom prompts.
+  - Auto-generated blueprints can be instantly saved and injected directly into active workspace tasks with a single click.
 - **Interactive Metrics Dashboard**:
   - Progress rate tracking counter.
-  - Custom Doughnut charts (status distribution splits) and Bar charts (priorities metrics) powered by Chart.js.
+  - Curved doughnut charts (status distribution splits) and bar charts (priorities metrics) powered by Chart.js.
+  - Bounds chart canvas widths dynamically to fit layouts beautifully on wide displays.
   - Automated detection and marking of Overdue tasks on list retrieval.
-- **Responsive Dark Aesthetic**: Premium slate dark mode styling using Angular Material components and micro-animations.
+- **Responsive Dark/Light Theme**:
+  - Premium dark theme background (`#0b111e`) and dark slate panels (`#111b2d`) with interactive violet border glows.
+  - Sleek global scrollbars that dynamically hide default browser tracks in both dark and light themes, ensuring high-contrast legibility.
 
 ---
 
@@ -44,7 +50,7 @@ This project was built to satisfy technical requirements for a Full Stack Develo
 ## 📁 Project Structure
 
 ```text
-AI-Smart-Task-Manager/
+Sugu-Do-Task-Manager/
 ├── backend/
 │   ├── config/          # DB connection and Gemini SDK setup
 │   ├── controllers/     # Express route handlers (Auth, Tasks, AI)
@@ -146,12 +152,14 @@ AI-Smart-Task-Manager/
 - **Layered REST API Structure**: Route files, Mongoose schemas, controllers, and error validation middleware.
 - **Responsive Theme Toggle & Charts**: Interactive layout integrating Chart.js canvas elements responsive on mobile viewports.
 - **Smart API Fallback**: Built logic that checks for Gemini API key status and uses local parser mapping if key is absent, guaranteeing stable builds.
+- **Dual-Database Failover**: Implemented in-memory fallbacks if the local MongoDB database is offline.
 
 ---
 
 ## 📈 Challenges & Future Improvements
 
 - **Challenge: Handling Missing API Credentials**: Solved by implementing the local mock logic so that examiners can run the app immediately even without generating an API key.
+- **Challenge: Scrollbar Visual Glitches**: Solved by hiding default scrollbar tracks and adding custom-themed scrollbars globally.
 - **Future Improvements**:
   - Real-time task reminders and push notifications.
   - Multi-user collaborative workspaces with shared task boards.

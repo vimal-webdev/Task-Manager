@@ -61,7 +61,7 @@
           <!-- AI Trigger Area -->
           <div class="ai-trigger-container">
             <button mat-stroked-button type="button" class="ai-button" (click)="generateAISuggestions()" [disabled]="isGeneratingAI() || !taskForm.get('title')?.value">
-              <mat-icon *ngIf="!isGeneratingAI()" class="ai-spark-icon">auto_awesome</mat-icon>
+              <mat-icon *ngIf="!isGeneratingAI()" class="ai-spark-icon">bolt</mat-icon>
               <mat-spinner diameter="18" *ngIf="isGeneratingAI()"></mat-spinner>
               <span>{{ isGeneratingAI() ? 'Analyzing with AI...' : 'Generate AI Suggestion' }}</span>
             </button>
@@ -85,8 +85,8 @@
       <mat-card class="ai-card" *ngIf="aiSuggestion()">
         <mat-card-header>
           <div class="ai-card-title">
-            <mat-icon>auto_awesome</mat-icon>
-            <h3>Aegis AI Suggestions</h3>
+            <mat-icon>bolt</mat-icon>
+            <h3>Sugu Do AI Suggestions</h3>
           </div>
         </mat-card-header>
         <mat-card-content>

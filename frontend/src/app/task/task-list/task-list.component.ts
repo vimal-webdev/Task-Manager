@@ -36,6 +36,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   styleUrls: ['./task-list.component.scss']
 })
 export class TaskListComponent implements OnInit {
+  protected readonly Math = Math;
   private taskService = inject(TaskService);
   private snackBar = inject(MatSnackBar);
 

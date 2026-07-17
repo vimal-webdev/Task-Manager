@@ -51,8 +51,8 @@ export class DashboardComponent implements OnInit {
     labels: ['Completed', 'Pending', 'In Progress', 'Overdue'],
     datasets: [{
       data: [0, 0, 0, 0],
-      backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444'],
-      hoverBackgroundColor: ['#059669', '#2563eb', '#d97706', '#dc2626'],
+      backgroundColor: ['#10b981', '#6366f1', '#f59e0b', '#ef4444'],
+      hoverBackgroundColor: ['#0ea5e9', '#4f46e5', '#d97706', '#dc2626'],
       borderColor: 'transparent'
     }]
   };
@@ -63,7 +63,7 @@ export class DashboardComponent implements OnInit {
       legend: {
         position: 'bottom',
         labels: {
-          color: '#e2e8f0',
+          color: '#94a3b8',
           font: { family: 'Inter', size: 12 }
         }
       }
@@ -77,7 +77,7 @@ export class DashboardComponent implements OnInit {
     datasets: [{
       label: 'Tasks Count',
       data: [0, 0, 0],
-      backgroundColor: ['#64748b', '#f59e0b', '#ef4444'],
+      backgroundColor: ['#94a3b8', '#a855f7', '#ef4444'],
       borderRadius: 6
     }]
   };
@@ -90,11 +90,11 @@ export class DashboardComponent implements OnInit {
     scales: {
       x: {
         grid: { display: false },
-        ticks: { color: '#e2e8f0' }
+        ticks: { color: '#94a3b8' }
       },
       y: {
-        grid: { color: 'rgba(148, 163, 184, 0.1)' },
-        ticks: { color: '#e2e8f0', stepSize: 1 }
+        grid: { color: 'rgba(148, 163, 184, 0.12)' },
+        ticks: { color: '#94a3b8', stepSize: 1 }
       }
     }
   };
