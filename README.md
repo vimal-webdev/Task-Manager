@@ -142,6 +142,10 @@ Sugu-Do-Task-Manager/
 
 ## 🧠 AI Attribution & Implementation
 
+### AI Tools Used
+- **ChatGPT & Claude**: Used during development for brainstorming architecture, scaffolding components, refactoring styles, and optimizing Angular Signals.
+- **Google Gemini 1.5 API (`@google/generative-ai` SDK)**: Integrated directly into the application server as the core engine for task analysis and checklist generation.
+
 ### What the AI Generated
 - **Priority Suggestions**: Evaluates the severity/urgency of the task name (e.g. titles containing "ASAP", "tomorrow", or "fix crash" are auto-elevated to "High").
 - **Productivity Recommendations**: Explains steps to complete the task efficiently.
