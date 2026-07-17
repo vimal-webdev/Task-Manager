@@ -3,10 +3,11 @@ node_modules/
 /jspm_packages/
 
 # Build outputs
-/dist/
-/out-tsc/
-/tmp/
-/out/
+dist/
+out-tsc/
+tmp/
+out/
+.angular/
 .editorconfig
 
 # Logs
