@@ -40,3 +40,5 @@ Desktop.ini
 .env.test.local
 .env.production.local
 interview_preparation.md
+*.zip
+
